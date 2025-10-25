@@ -1,4 +1,5 @@
-﻿using App.Scripts.Infrastructure.StaticData;
+﻿using App.Scripts.Infrastructure.Progress;
+using App.Scripts.Infrastructure.StaticData;
 using App.Scripts.Libs.Configs.Loader;
 using Zenject;
 
@@ -9,6 +10,8 @@ namespace App.Scripts.Infrastructure.Installers
     public override void InstallBindings()
     {
       Container.Bind<IStaticDataService>().To<StaticDataService>().AsSingle();
+      Container.Bind<IProgressService>().To<ProgressService>().AsSingle();
+      
       Container.Bind<IConfigsLoader>().To<ConfigsLoader>().AsSingle();
     }
   }
