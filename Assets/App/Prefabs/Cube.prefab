@@ -9,6 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7520268619326341046}
+  - component: {fileID: 1018129467950516016}
+  - component: {fileID: 4881535958422291083}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -34,8 +36,34 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 135, y: 1}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1018129467950516016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c532a6a29897495698e87aa164ada56f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _viewCube: {fileID: 2618869495933272078}
+  _animator: {fileID: 4881535958422291083}
+--- !u!114 &4881535958422291083
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af006cf47643442299e08560eb40e695, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &6100099279324053166
 GameObject:
   m_ObjectHideFlags: 0
@@ -71,7 +99,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 135, y: 135}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4926536535397058635
 CanvasRenderer:

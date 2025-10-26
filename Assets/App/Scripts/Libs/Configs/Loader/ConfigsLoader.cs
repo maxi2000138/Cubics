@@ -8,15 +8,15 @@ namespace App.Scripts.Libs.Configs.Loader
 {
   public class ConfigsLoader : IConfigsLoader
   {
-    private const string SoFolder = "Configs/SO";
-    private const string TsvFolder = "Configs/Tsv";
+    private const string SoFolder = "Configs/So/";
+    private const string TsvFolder = "Configs/Tsv/";
 
     public T LoadSoConfig<T>() where T : Object, IConfig
     {
       var config = Resources.Load<T>(SoFolder + typeof(T).Name);
       
       if (config == null)
-        throw new Exception($"Can't load config at '{SoFolder}/{typeof(T).Name}'");
+        throw new Exception($"Can't load config at '{SoFolder}{typeof(T).Name}'");
       
       return config;
     }
@@ -25,7 +25,7 @@ namespace App.Scripts.Libs.Configs.Loader
     {
       var textAsset = Resources.Load<TextAsset>(TsvFolder + ConfigName<T>());
       if (textAsset == null)
-        throw new Exception($"Can't load config at '{TsvFolder}/{ConfigName<T>()}'");
+        throw new Exception($"Can't load config at '{TsvFolder}{ConfigName<T>()}'");
             
       var data = TsvHelper.ParseTsv(textAsset.text);
       Resources.UnloadAsset(textAsset);

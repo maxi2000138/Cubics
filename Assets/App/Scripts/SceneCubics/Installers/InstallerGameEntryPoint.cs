@@ -10,11 +10,12 @@ namespace App.Scripts.SceneCubics.Installers
     public override void InstallBindings()
     {
       Container.Bind<SystemsGroup>().AsSingle();
-    
+
+      Container.Bind<GameState>().To<StateSetupLevel>().AsSingle();
       Container.Bind<GameState>().To<StateProcessGame>().AsSingle();
       Container.BindInterfacesAndSelfTo<GameStateMachine>().AsSingle();
     
-      Container.BindInterfacesAndSelfTo<EntryPointStarter<StateProcessGame>>().AsSingle();
+      Container.BindInterfacesAndSelfTo<EntryPointStarter<StateSetupLevel>>().AsSingle();
     }
   }
 }

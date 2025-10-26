@@ -1,4 +1,4 @@
-﻿using App.Scripts.Infrastructure.StaticData;
+﻿using App.Scripts.SceneCubics.Features.Factory;
 using Zenject;
 
 namespace App.Scripts.SceneCubics.Installers
@@ -7,7 +7,7 @@ namespace App.Scripts.SceneCubics.Installers
   {
     public override void InstallBindings()
     {
-      
+      Container.Bind<IGameFactory>().To<GameFactory>().AsSingle();
     }
   }
 }
