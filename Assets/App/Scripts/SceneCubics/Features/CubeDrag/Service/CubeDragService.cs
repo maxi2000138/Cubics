@@ -1,22 +1,23 @@
-﻿using App.Scripts.SceneCubics.Features.Cube;
-using App.Scripts.SceneCubics.Features.CubeDrag.Data;
+﻿using App.Scripts.Libs.ScrollRect;
+using App.Scripts.SceneCubics.Features.Camera;
+using App.Scripts.SceneCubics.Features.Cube;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubeScroll;
 using App.Scripts.Utils;
 using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.CubeDrag
+namespace App.Scripts.SceneCubics.Features.CubeDrag.Service
 {
   public class CubeDragService : ICubeDragService
   {
     private const float MIN_DRAG_DISTANCE = 10f;
     private const float HORIZONTAL_ANGLE_THRESHOLD = 5f;
 
-    private readonly ViewCamera.ViewCamera _viewCamera;
+    private readonly ViewCamera _viewCamera;
     private readonly DragParent _dragParent;
     private readonly CubeScrollView _cubeScrollView;
-
-    public CubeDragService(ViewCamera.ViewCamera viewCamera, DragParent dragParent, CubeScrollView cubeScrollView)
+    
+    public CubeDragService(ViewCamera viewCamera, DragParent dragParent, CubeScrollView cubeScrollView)
     {
       _viewCamera = viewCamera;
       _dragParent = dragParent;
@@ -53,14 +54,17 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag
     {
       if (_viewCamera.ScreenPointToLocalPointInRectangle(_dragParent.rectTransform, screenPos, out var localPosition))
       {
-        cube.MoveTo(localPosition.AddY(cube.Rect.height));
+        cube.MoveTo(localPosition.AddY(CubeOffset(cube)));
       }
     }
     
-    private static Vector2 Delta(ScrollDragData dragData, Vector2 currentPos)
+    private Vector2 Delta(ScrollDragData dragData, Vector2 currentPos)
     {
       var delta = currentPos - dragData.StartDragPosition;
       return delta;
     }
+    
+    private float CubeOffset(CubeUnit cube) => cube.Rect.height/2f;
+    
   }
 }

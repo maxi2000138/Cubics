@@ -1,19 +1,18 @@
-﻿using System.Collections.Generic;
+﻿using App.Scripts.Infrastructure.GraphicRaycaster;
+using App.Scripts.Libs.ScrollRect;
 using App.Scripts.Libs.Systems;
 using App.Scripts.SceneCubics.Features.Cube;
-using App.Scripts.SceneCubics.Features.Cube.Data;
 using App.Scripts.SceneCubics.Features.Cube.View;
-using App.Scripts.SceneCubics.Features.CubeDrag;
 using App.Scripts.SceneCubics.Features.CubeDrag.Data;
+using App.Scripts.SceneCubics.Features.CubeDrag.Service;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
-using App.Scripts.SceneCubics.Features.CubeScroll;
 using App.Scripts.SceneCubics.Features.Factory;
 using App.Scripts.SceneCubics.Features.Level;
 using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-namespace App.Scripts.SceneCubics.Systems
+namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
 {
   public class CubesScrollDragSystem : ISystem
   {
@@ -22,19 +21,22 @@ namespace App.Scripts.SceneCubics.Systems
     private readonly CubeScrollView _cubeScrollView;
     private readonly IGameFactory _gameFactory;
     private readonly DragParent _dragParent;
-    
+    private readonly IGraphicRaycaster _graphicRaycaster;
+
     private CompositeDisposable _disposable;
     private ScrollDragData ScrollData => _cubeScrollView.ScrollRect.ScrollData;
     private CubeUnit DragCube => _levelModel.DragCube.CurrentValue;
     
     public CubesScrollDragSystem(LevelModel levelModel, ICubeDragService cubeDragService, 
-      CubeScrollView cubeScrollView, IGameFactory gameFactory, DragParent dragParent)
+      CubeScrollView cubeScrollView, IGameFactory gameFactory, DragParent dragParent,
+      IGraphicRaycaster graphicRaycaster)
     {
       _levelModel = levelModel;
       _cubeDragService = cubeDragService;
       _cubeScrollView = cubeScrollView;
       _gameFactory = gameFactory;
       _dragParent = dragParent;
+      _graphicRaycaster = graphicRaycaster;
     }
     
     public void Init()
@@ -100,25 +102,12 @@ namespace App.Scripts.SceneCubics.Systems
 
     private bool TryGetCubeAtPosition(Vector2 position, out CubeView targetCubeView)
     {
-      PointerEventData pointerData = PointerData(position);
-      
       _cubeDragService.EnableCubesRaycasts();
-      List<RaycastResult> results = new List<RaycastResult>();
-      EventSystem.current.RaycastAll(pointerData, results);
-        
-      targetCubeView = null;
-      foreach (RaycastResult result in results)
-      {
-        var cubeView = result.gameObject.GetComponentInParent<CubeView>();
-        if (cubeView != null)
-        {
-          targetCubeView = cubeView;
-          return true;
-        }
-      }
+      targetCubeView = _graphicRaycaster.RaycastParent<CubeView>(position);
       
-      return false;
+      return targetCubeView != null;
     }
+
     
     private CubeUnit SpawnCubeByView(CubeView cube)
     {

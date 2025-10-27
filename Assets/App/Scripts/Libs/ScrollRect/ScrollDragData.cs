@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.CubeDrag.Data
+namespace App.Scripts.Libs.ScrollRect
 {
   public class ScrollDragData
   {

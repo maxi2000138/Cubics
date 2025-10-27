@@ -319,7 +319,7 @@ MonoBehaviour:
   m_FillAmount: 1
   m_FillClockwise: 1
   m_FillOrigin: 0
-  m_UseSpriteMesh: 0
+  m_UseSpriteMesh: 1
   m_PixelsPerUnitMultiplier: 1
 --- !u!222 &425567909
 CanvasRenderer:
@@ -339,6 +339,7 @@ GameObject:
   m_Component:
   - component: {fileID: 428012266}
   - component: {fileID: 428012268}
+  - component: {fileID: 428012269}
   - component: {fileID: 428012267}
   m_Layer: 0
   m_Name: Hole
@@ -363,7 +364,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.080125, y: 0.23048823}
   m_AnchorMax: {x: 0.43439585, y: 0.43070146}
-  m_AnchoredPosition: {x: 0, y: 4}
+  m_AnchoredPosition: {x: -17.939026, y: 4}
   m_SizeDelta: {x: -18, y: -8}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &428012267
@@ -404,6 +405,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 428012265}
   m_CullTransparentMesh: 1
+--- !u!114 &428012269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 428012265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd6164617dfd42ffa1ce2797c1a7371f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _alphaThreshold: 0.1
+  _image: {fileID: 428012267}
 --- !u!1 &485246417
 GameObject:
   m_ObjectHideFlags: 0
@@ -640,9 +655,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 695074324}
+  - component: {fileID: 695074326}
   - component: {fileID: 695074325}
   m_Layer: 0
-  m_Name: Cubes
+  m_Name: CubeTowerArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -661,7 +677,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1243830748}
-  m_Father: {fileID: 937220641}
+  m_Father: {fileID: 1178069624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.17229629}
   m_AnchorMax: {x: 1, y: 1}
@@ -682,6 +698,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding: {x: 0, y: 0, z: 0, w: 0}
   m_Softness: {x: 0, y: 0}
+--- !u!114 &695074326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 695074323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 348ed7d1bbec4e4a80bb265a401fe732, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &759002580
 GameObject:
   m_ObjectHideFlags: 0
@@ -726,43 +754,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2def8fa80ec89e14d9069880e90da0b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &937220640
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 937220641}
-  m_Layer: 0
-  m_Name: Background
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &937220641
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 937220640}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1734453911}
-  - {fileID: 695074324}
-  m_Father: {fileID: 1178069624}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1010584578
 GameObject:
   m_ObjectHideFlags: 0
@@ -887,7 +878,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0.000061035156, y: -0.000045776367}
+  m_AnchoredPosition: {x: 0, y: -0.000045776367}
   m_SizeDelta: {x: 0, y: 170}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &1055727235
@@ -1037,7 +1028,8 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 937220641}
+  - {fileID: 695074324}
+  - {fileID: 1734453911}
   - {fileID: 485246418}
   - {fileID: 428012266}
   - {fileID: 1357583755}
@@ -1505,7 +1497,7 @@ GameObject:
   - component: {fileID: 1734453911}
   - component: {fileID: 1734453912}
   m_Layer: 0
-  m_Name: Hole
+  m_Name: CubeRemoveArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1524,7 +1516,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 425567906}
-  m_Father: {fileID: 937220641}
+  m_Father: {fileID: 1178069624}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.17229629}
   m_AnchorMax: {x: 0.5, y: 1}

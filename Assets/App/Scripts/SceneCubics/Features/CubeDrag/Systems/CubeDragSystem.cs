@@ -1,16 +1,13 @@
-﻿using System.Collections.Generic;
-using App.Scripts.Libs.Systems;
+﻿using App.Scripts.Libs.Systems;
 using App.Scripts.SceneCubics.Features.Cube;
-using App.Scripts.SceneCubics.Features.Cube.Data;
-using App.Scripts.SceneCubics.Features.CubeDrag;
 using App.Scripts.SceneCubics.Features.CubeDrag.Data;
+using App.Scripts.SceneCubics.Features.CubeDrag.Service;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.Factory;
 using App.Scripts.SceneCubics.Features.Level;
 using R3;
-using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Systems
+namespace App.Scripts.SceneCubics.Features.CubeDrag.Systems
 {
   public class CubeDragSystem : ISystem
   {
@@ -33,7 +30,7 @@ namespace App.Scripts.SceneCubics.Systems
     public void Init()
     {
       _disposable = new CompositeDisposable();
-      _levelModel.CubeDragBegin.Subscribe(OnDrag).AddTo(_disposable);
+      _levelModel.OnCubeDrag.Subscribe(OnDrag).AddTo(_disposable);
     }
 
     public void Tick(float deltaTime) { }
@@ -52,7 +49,7 @@ namespace App.Scripts.SceneCubics.Systems
     
     private void OnDragBegin((CubeUnit cube, DragEvent dragEvent) data)
     {
-      SpawnDragCube(data.cube);
+      _levelModel.SetDragCube(data.cube);
       _cubeDragService.MoveCubeToPosition(_levelModel.DragCube.CurrentValue, data.dragEvent.Position);
     }
     
@@ -63,7 +60,6 @@ namespace App.Scripts.SceneCubics.Systems
     
     private void OnDragEnd((CubeUnit cube, DragEvent dragEvent) data)
     {
-      _gameFactory.RemoveCube(_levelModel.DragCube.CurrentValue);
       _levelModel.SetDragCube(null); 
     }
     

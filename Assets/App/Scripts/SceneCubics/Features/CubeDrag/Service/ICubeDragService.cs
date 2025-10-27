@@ -1,8 +1,8 @@
-﻿using App.Scripts.SceneCubics.Features.Cube;
-using App.Scripts.SceneCubics.Features.CubeDrag.Data;
+﻿using App.Scripts.Libs.ScrollRect;
+using App.Scripts.SceneCubics.Features.Cube;
 using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.CubeDrag
+namespace App.Scripts.SceneCubics.Features.CubeDrag.Service
 {
   public interface ICubeDragService
   {

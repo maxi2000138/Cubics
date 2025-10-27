@@ -1,8 +1,8 @@
-﻿using App.Scripts.SceneCubics.Features.Cube.View;
+﻿using App.Scripts.SceneCubics.Features.Camera;
+using App.Scripts.SceneCubics.Features.Cube.View;
 using App.Scripts.SceneCubics.Features.Cube.View.Factory;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubeScroll;
-using App.Scripts.SceneCubics.Features.ViewCamera;
 using UnityEngine;
 using Zenject;
 
