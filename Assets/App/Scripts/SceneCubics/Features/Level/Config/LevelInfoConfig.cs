@@ -1,7 +1,7 @@
 ﻿using App.Scripts.Libs.Configs.Variants;
 using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.LevelInfo.Config
+namespace App.Scripts.SceneCubics.Features.Level.Config
 {
   [CreateAssetMenu(fileName = nameof(LevelInfoConfig), menuName = "Configs/" + nameof(LevelInfoConfig), order = 0)]
   public class LevelInfoConfig : SoConfig<LevelInfo>

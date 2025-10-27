@@ -1,6 +1,8 @@
-﻿using App.Scripts.SceneCubics.Features.Cube.Factory;
-using App.Scripts.SceneCubics.Features.Cube.View;
+﻿using App.Scripts.SceneCubics.Features.Cube.View;
+using App.Scripts.SceneCubics.Features.Cube.View.Factory;
+using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubeScroll;
+using App.Scripts.SceneCubics.Features.ViewCamera;
 using UnityEngine;
 using Zenject;
 
@@ -10,12 +12,16 @@ namespace App.Scripts.SceneCubics.Installers
   {
     [SerializeField] private CubeView _cubeViewPrefab;
     [SerializeField] private CubeScrollView _cubeScrollView;
+    [SerializeField] private DragParent _dragParent;
+    [SerializeField] private ViewCamera _viewCamera;
     
     public override void InstallBindings()
     {
       Container.Bind<ICubeViewFactory>().To<CubeViewFactory>().AsSingle().WithArguments(_cubeViewPrefab);
       
       Container.Bind<CubeScrollView>().FromInstance(_cubeScrollView).AsSingle();
+      Container.Bind<DragParent>().FromInstance(_dragParent).AsSingle();
+      Container.Bind<ViewCamera>().FromInstance(_viewCamera).AsSingle();
     }
   }
 }

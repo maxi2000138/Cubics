@@ -1,10 +1,9 @@
-﻿using App.Scripts.SceneCubics.Features.Cube.View;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.Cube.Factory
+namespace App.Scripts.SceneCubics.Features.Cube.View.Factory
 {
   public interface ICubeViewFactory
   {
-    CubeView CreateCubeView(CubeModel cubeModel, Rect rect);
+    CubeView CreateCubeView(CubeModel cubeModel, Rect rect, Transform parent);
   }
 }

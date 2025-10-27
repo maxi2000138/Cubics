@@ -1,5 +1,5 @@
 ﻿using App.Scripts.SceneCubics.Features.Cube;
-using App.Scripts.SceneCubics.Features.Cube.Factory;
+using App.Scripts.SceneCubics.Features.Cube.View.Factory;
 using App.Scripts.SceneCubics.Features.Level;
 using UnityEngine;
 
@@ -18,31 +18,26 @@ namespace App.Scripts.SceneCubics.Features.Factory
       _levelModel = levelModel;
     }
     
-    public CubeUnit CreatePaletteCube(CubeModel cubeModel, Vector2 cubeSize)
-    {
-      var cubeUnit = CreateCubeWithView(cubeModel, DefaultCubeRect(cubeSize));
-      _levelModel.AddPaletteCube(cubeUnit);
-      
-      return cubeUnit;
-    }
+    public CubeUnit CreateCube(CubeModel cubeModel, Vector2 cubeSize) => 
+      CreateCube(cubeModel, DefaultCubeRect(cubeSize));
 
-    public CubeUnit CreateGameCube(CubeModel cubeModel, Rect rect)
+    public CubeUnit CreateCube(CubeModel cubeModel, Rect rect, Transform parent = null)
     {
-      var cubeUnit = CreateCubeWithView(cubeModel, rect);
-      _levelModel.AddGameCube(cubeUnit);
-      
-      return cubeUnit;
-    }
-    
-    private CubeUnit CreateCubeWithView(CubeModel cubeModel, Rect rect)
-    {
-      var cubeUnit = new CubeUnit(cubeModel);
-      var cubeView = _cubeViewFactory.CreateCubeView(cubeModel, rect);
+      var cubeUnit = new CubeUnit(cubeModel, rect);
+      var cubeView = _cubeViewFactory.CreateCubeView(cubeModel, rect, parent);
       
       cubeUnit.UpdateView(cubeView);
+      
+      _levelModel.AddCube(cubeUnit);
       return cubeUnit;
     }
     
+    public void RemoveCube(CubeUnit cubeUnit)
+    {
+      _levelModel.RemoveCube(cubeUnit);
+      cubeUnit.Remove();
+    }
+
     private Rect DefaultCubeRect(Vector2 cubeSize) => new Rect(_farAway, cubeSize);
   }
 }

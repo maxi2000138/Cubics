@@ -6,10 +6,6 @@ namespace App.Scripts.Libs.Systems
     {
         private readonly List<ISystem> _systems = new();
 
-        public SystemsGroup()
-        {
-        }
-
         public SystemsGroup(IEnumerable<ISystem> systems)
         {
             AddSystems(systems);
@@ -33,9 +29,9 @@ namespace App.Scripts.Libs.Systems
             foreach (var system in _systems) system.Init();
         }
 
-        public void Tick(float dt)
+        public void Tick(float deltaTime)
         {
-            foreach (var system in _systems) system.Update(dt);
+            foreach (var system in _systems) system.Tick(deltaTime);
         }
 
         public void Cleanup()

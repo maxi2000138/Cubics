@@ -1,10 +1,9 @@
 ﻿using System.Linq;
 using App.Scripts.Infrastructure.StaticData;
 using App.Scripts.SceneCubics.Features.Cube.Config;
-using App.Scripts.SceneCubics.Features.Cube.View;
 using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.Cube.Factory
+namespace App.Scripts.SceneCubics.Features.Cube.View.Factory
 {
   public class CubeViewFactory : ICubeViewFactory
   {
@@ -17,9 +16,9 @@ namespace App.Scripts.SceneCubics.Features.Cube.Factory
       _staticData = staticData;
     }
     
-    public CubeView CreateCubeView(CubeModel cubeModel, Rect rect)
+    public CubeView CreateCubeView(CubeModel cubeModel, Rect rect, Transform parent)
     {
-      var cubeView = Object.Instantiate(_cubeViewPrefab, rect.position, Quaternion.identity);
+      var cubeView = Object.Instantiate(_cubeViewPrefab, rect.position, Quaternion.identity, parent);
 
       cubeView.SetSprite(CubeColor(cubeModel).Sprite);
       ApplyRectScale(cubeView, rect);
