@@ -9,7 +9,7 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag
 {
   public class CubeDragService : ICubeDragService
   {
-    private const float MIN_DRAG_DISTANCE = 5f;
+    private const float MIN_DRAG_DISTANCE = 10f;
     private const float HORIZONTAL_ANGLE_THRESHOLD = 5f;
 
     private readonly ViewCamera.ViewCamera _viewCamera;

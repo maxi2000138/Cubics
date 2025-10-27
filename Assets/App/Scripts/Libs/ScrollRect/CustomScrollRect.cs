@@ -15,10 +15,17 @@ namespace App.Scripts.Libs.ScrollRect
         
         
         public void SetScrollDragActive(bool isActive) => _isDragging = isActive;
+
+        public override void OnInitializePotentialDrag(PointerEventData eventData)
+        {
+            base.OnInitializePotentialDrag(eventData);
+            eventData.useDragThreshold = false;
+        }
+
         public override void OnBeginDrag(PointerEventData eventData)
         {
             base.OnBeginDrag(eventData);
-            _onDrag.OnNext(new DragEvent(eventData.position, DragEventType.Begin));
+            _onDrag.OnNext(new DragEvent(eventData.pressPosition, DragEventType.Begin));
         }
         
         public override void OnDrag(PointerEventData eventData)
