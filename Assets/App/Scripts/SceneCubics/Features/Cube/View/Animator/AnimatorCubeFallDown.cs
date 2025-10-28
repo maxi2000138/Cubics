@@ -35,7 +35,8 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
     [Serializable]
     public class Config
     {
-      [Header("Timing")] public float DurationPerPixel = 0.0025f;
+      [Header("Timing")] 
+      public float DurationPerPixel = 0.0025f;
       public float MinDuration = 0.08f;
       public float MaxDuration = 0.35f;
 

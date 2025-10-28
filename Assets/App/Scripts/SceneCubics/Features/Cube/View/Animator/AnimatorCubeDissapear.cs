@@ -25,12 +25,14 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
     [Serializable]
     public class Config
     {
-      [Header("Punch")] public Vector2 Punch = new Vector2(1.1f, 0.9f);
+      [Header("Punch")] 
+      public Vector2 Punch = new Vector2(1.1f, 0.9f);
       public float PunchTime = 0.1f;
       public int PunchVibrato = 6;
       public float PunchElasticity = 0.6f;
 
-      [Header("Disappear")] public float ShrinkTime = 0.15f;
+      [Header("Disappear")] 
+      public float ShrinkTime = 0.15f;
     }
   }
 }

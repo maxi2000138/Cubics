@@ -10,8 +10,8 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Service
 {
   public class CubeDragService : ICubeDragService
   {
-    private const float MIN_DRAG_DISTANCE = 10f;
-    private const float HORIZONTAL_ANGLE_THRESHOLD = 5f;
+    private const float MinDragDistance = 10f;
+    private const float HorizontalAngleThreshold = 5f;
 
     private readonly ViewCamera _viewCamera;
     private readonly DragParent _dragParent;
@@ -42,10 +42,10 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Service
       if (dragData is { IsDragging: true })
         return false;
 
-      return Delta(dragData, currentPos).magnitude >= MIN_DRAG_DISTANCE;
+      return Delta(dragData, currentPos).magnitude >= MinDragDistance;
     }
 
-    public bool IsHorizontalDrag(float dragAngle) => dragAngle is <= HORIZONTAL_ANGLE_THRESHOLD or >= 180f - HORIZONTAL_ANGLE_THRESHOLD;
+    public bool IsHorizontalDrag(float dragAngle) => dragAngle is <= HorizontalAngleThreshold or >= 180f - HorizontalAngleThreshold;
 
     public void MoveCubeToPosition(CubeUnit cube, Vector2 screenPos)
     {

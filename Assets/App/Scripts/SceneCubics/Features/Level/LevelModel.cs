@@ -18,7 +18,6 @@ namespace App.Scripts.SceneCubics.Features.Level
     private readonly Subject<(CubeUnit unit, DragEvent dragEvent)> _onCubeDrag = new Subject<(CubeUnit unit, DragEvent dragEvent)>();
     private readonly Subject<(CubeScrollView scrollView, DragEvent dragEvent)> _onCubeScrollViewDrag = new Subject<(CubeScrollView scrollView, DragEvent dragEvent)>();
 
-    public IReadOnlyObservableList<CubeUnit> Cubes => _cubes;
     public IReadOnlyObservableList<CubeTowerData> TowerCubes => _towerCubes;
     public ReadOnlyReactiveProperty<CubeUnit> DragCube => _dragCube;
 

@@ -17,15 +17,22 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
     {
       CancelAnimation();
 
+      var z = _container.localPosition.z;
       var seq = DOTween.Sequence();
+
       seq.Append(_container.DOScale(_config.AnticipationScale, _config.AnticipationTime).SetEase(Ease.InQuad));
 
-      var jump = _container.DOLocalJump(new Vector3(to.x, to.y, _container.localPosition.z), _config.JumpPower, 1, _config.JumpDuration).SetEase(Ease.OutCubic);
-      TweenerCore<Quaternion, Vector3, QuaternionOptions> rotate = _container.DORotate(new Vector3(0, 0, _config.RotationOnJumpZ), _config.JumpDuration).SetEase(Ease.OutQuad);
-      seq.Append(jump);
-      seq.Join(rotate);
+      var approach = _container.DOLocalMove(new Vector3(to.x, to.y, z), _config.JumpDuration).SetEase(Ease.OutCubic);
+      var approachTilt = _container.DORotate(new Vector3(0, 0, _config.RotationOnJumpZ), _config.JumpDuration).SetEase(Ease.OutSine);
+      seq.Append(approach);
+      seq.Join(approachTilt);
 
-      seq.Append(_container.DOScale(Vector3.zero, _config.ShrinkTime).SetEase(Ease.InBack));
+      var sink = _container.DOLocalMoveY(to.y - _config.SinkDepth, _config.SinkTime).SetEase(Ease.InCubic);
+      var spin = _container.DORotate(new Vector3(0, 0, _config.RotationOnJumpZ * 4f), _config.SinkTime).SetEase(Ease.InSine);
+      var stretch = _container.DOScale(_config.FallStretch, _config.SinkTime * 0.5f).SetEase(Ease.OutSine);
+      seq.Append(sink);
+      seq.Join(spin);
+      seq.Join(stretch);
 
       return PlaySequenceAsync(seq);
     }
@@ -33,14 +40,18 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
     [Serializable]
     public class Config
     {
-      [Header("Anticipation")] public Vector2 AnticipationScale = new Vector2(0.9f, 1.1f);
+      [Header("Anticipation")] 
+      public Vector2 AnticipationScale = new Vector2(0.9f, 1.1f);
       public float AnticipationTime = 0.06f;
 
-      [Header("Jump")] public float JumpDuration = 0.35f;
-      public float JumpPower = 0.1f;
-      public float RotationOnJumpZ = 15f;
+      [Header("Approach")] 
+      public float JumpDuration = 0.3f;
+      public float RotationOnJumpZ = 12f;
 
-      [Header("Disappear")] public float ShrinkTime = 0.15f;
+      [Header("Sink")] 
+      public float SinkDepth = 60f;
+      public float SinkTime = 0.22f;
+      public Vector2 FallStretch = new Vector2(0.92f, 1.08f);
     }
   }
 }

@@ -86,11 +86,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _container: {fileID: 7520268619326341046}
   _animatorConfig:
-    JumpDuration: 0.4
-    JumpPower: 5
-    TiltOnJumpZ: 12
-    ImpactDip: 6
-    ImpactTime: 0.08
+    DurationPerPixel: 0.0018
+    MinDuration: 0.18
+    MaxDuration: 0.55
+    ArcHeightFactor: 1
+    OvershootY: 8
+    OvershootTime: 0.08
+    StretchTakeoff: {x: 1.04, y: 0.96}
+    StretchAir: {x: 1.02, y: 0.98}
+    SquashLand: {x: 0.97, y: 1.03}
+    SquashTime: 0.08
+    SettleTime: 0.06
 --- !u!114 &7166142599080539082
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,9 +114,10 @@ MonoBehaviour:
     AnticipationScale: {x: 0.9, y: 1.1}
     AnticipationTime: 0.06
     JumpDuration: 0.35
-    JumpPower: 0.1
     RotationOnJumpZ: 15
-    ShrinkTime: 0.15
+    SinkDepth: 60
+    SinkTime: 0.22
+    FallStretch: {x: 0.92, y: 1.08}
 --- !u!114 &2187771399993062095
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -126,7 +133,7 @@ MonoBehaviour:
   _container: {fileID: 7520268619326341046}
   _config:
     Punch: {x: 1.1, y: 0.9}
-    PunchTime: 0.1
+    PunchTime: 0.2
     PunchVibrato: 6
     PunchElasticity: 0.6
     ShrinkTime: 0.15

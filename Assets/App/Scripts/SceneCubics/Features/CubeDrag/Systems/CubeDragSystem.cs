@@ -12,18 +12,13 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Systems
   public class CubeDragSystem : ISystem
   {
     private readonly LevelModel _levelModel;
-    private readonly IGameFactory _gameFactory;
-    private readonly DragParent _dragParent;
     private readonly ICubeDragService _cubeDragService;
 
     private CompositeDisposable _disposable;
 
-    public CubeDragSystem(LevelModel levelModel, IGameFactory gameFactory, DragParent dragParent,
-      ICubeDragService cubeDragService)
+    public CubeDragSystem(LevelModel levelModel, ICubeDragService cubeDragService)
     {
       _levelModel = levelModel;
-      _gameFactory = gameFactory;
-      _dragParent = dragParent;
       _cubeDragService = cubeDragService;
     }
 
@@ -61,13 +56,6 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Systems
     private void OnDragEnd((CubeUnit cube, DragEvent dragEvent) data)
     {
       _levelModel.SetDragCube(null);
-    }
-
-    private void SpawnDragCube(CubeUnit cube)
-    {
-      var cubeModel = new CubeModel(cube.Model.Color);
-      var newCube = _gameFactory.CreateCube(cubeModel, cube.Rect, _dragParent.transform);
-      _levelModel.SetDragCube(newCube);
     }
   }
 }
