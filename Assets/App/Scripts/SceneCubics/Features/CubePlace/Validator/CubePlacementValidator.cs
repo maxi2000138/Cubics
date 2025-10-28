@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using App.Scripts.Infrastructure.GraphicRaycaster;
 using App.Scripts.SceneCubics.Features.Cube;
+using App.Scripts.SceneCubics.Features.CubePlace.CubeTower;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service;
 using App.Scripts.SceneCubics.Features.CubePlace.Hole;
@@ -23,6 +24,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Validator
       _towerPlacer = towerPlacer;
     }
 
+    public bool IsOnTowerArea(Vector2 screenPosition) => _raycaster.RaycastParent<CubeTowerArea>(screenPosition) != null;
     public bool IsOnHole(Vector2 screenPosition) => _raycaster.RaycastParent<HoleArea>(screenPosition) != null;
 
     public bool IsInTower(CubeUnit cube, out CubeTowerData towerData)

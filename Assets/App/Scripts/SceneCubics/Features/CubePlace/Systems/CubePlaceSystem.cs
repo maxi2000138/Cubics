@@ -80,6 +80,9 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
 
     private async UniTask<bool> TryHandleTowerPlacement(CubeUnit cube, Vector2 position)
     {
+      if(_validator.IsOnTowerArea(position) == false)
+        return false;
+      
       if (_towerPlacer.TryPlaceCube(cube, position) == false)
         return false;
 
