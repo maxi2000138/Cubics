@@ -30,6 +30,6 @@ namespace App.Scripts.Infrastructure.ProjectSetup
     
     private void SetupFrameRate() => Application.targetFrameRate = _configProjectSettings.TargetFps;
     private void LoadStaticData() => _staticDataService.LoadAll();
-    private void LoadProgress() => _progressService.Init();
+    private void LoadProgress() => _progressService.Load();
   }
 }

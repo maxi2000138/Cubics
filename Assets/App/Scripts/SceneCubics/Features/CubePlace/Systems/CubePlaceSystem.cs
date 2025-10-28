@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using App.Scripts.Infrastructure.GraphicRaycaster;
+using App.Scripts.Infrastructure.Progress;
 using App.Scripts.Libs.Systems;
 using App.Scripts.SceneCubics.Features.Cube;
 using App.Scripts.SceneCubics.Features.CubeDrag.Data;
@@ -20,6 +21,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
     private readonly ICubeTowerPlacer _cubeTowerPlacer;
     private readonly IGameFactory _gameFactory;
     private readonly IGraphicRaycaster _raycaster;
+    private readonly IProgressService _progress;
     private readonly ICubePlaceLogger _cubePlaceLogger;
     private CompositeDisposable _disposable;
 
@@ -28,12 +30,14 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
       ICubeTowerPlacer cubeTowerPlacer,
       IGameFactory gameFactory,
       IGraphicRaycaster raycaster,
-      ICubePlaceLogger cubePlaceLogger)
+      ICubePlaceLogger cubePlaceLogger,
+      IProgressService progress)
     {
       _levelModel = levelModel;
       _cubeTowerPlacer = cubeTowerPlacer;
       _gameFactory = gameFactory;
       _raycaster = raycaster;
+      _progress = progress;
       _cubePlaceLogger = cubePlaceLogger;
     }
 
@@ -65,13 +69,20 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
         
         if (MaxHeightLimitReached())
           _cubePlaceLogger.LogHeightLimit();
-        
+
+        _progress.UpdateTowerAndSave(_levelModel.TowerCubes);
         return;
       }
 
-      if (TryRemoveInHole(cube, position, inTower))
+      if (IsOnHole(position))
       {
+        if (inTower) 
+          _cubeTowerPlacer.RemoveFromTowerAndCollapse(cube);
+        
+        _gameFactory.RemoveCube(cube);
+
         _cubePlaceLogger.LogCubeRemovedInHole();
+        _progress.UpdateTowerAndSave(_levelModel.TowerCubes);
         return;
       }
 
