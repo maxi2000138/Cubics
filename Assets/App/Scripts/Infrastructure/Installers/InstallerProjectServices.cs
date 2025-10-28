@@ -15,7 +15,6 @@ namespace App.Scripts.Infrastructure.Installers
       Container.Bind<IProgressService>().To<ProgressService>().AsSingle();
       Container.Bind<ILocalizationService>().To<LocalizationService>().AsSingle();
       Container.Bind<ISaveLoadService>().To<PlayerPrefsSaveLoadService>().AsSingle();
-      
       Container.Bind<IConfigsLoader>().To<ConfigsLoader>().AsSingle();
     }
   }

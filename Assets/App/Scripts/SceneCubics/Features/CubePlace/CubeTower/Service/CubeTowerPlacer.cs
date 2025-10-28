@@ -1,9 +1,9 @@
 ﻿using App.Scripts.Infrastructure.GraphicRaycaster;
+using App.Scripts.Libs.Utils;
 using App.Scripts.SceneCubics.Features.Cube;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
 using App.Scripts.SceneCubics.Features.Level;
-using App.Scripts.Utils;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 
@@ -44,8 +44,8 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
         PlaceCube(cube, cube.Rect.position);
         return true;
       }
-      
-      if(TowerContainsCube(cube))
+
+      if (TowerContainsCube(cube))
         return false;
 
       var topCubeData = TopCube();
@@ -82,7 +82,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
 
     private void ShiftCubesAbove(int index, float removedHeight)
     {
-      for (int i = index; i < _levelModel.TowerCubes.Count; i++)
+      for (var i = index; i < _levelModel.TowerCubes.Count; i++)
       {
         var data = _levelModel.TowerCubes[i];
         var newPos = data.Position + new Vector2(0f, -removedHeight);
@@ -135,9 +135,6 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
 
     private float TopLimitY() => _dragParent.rectTransform.rect.yMax;
 
-    private bool IsWithinTopLimit(Vector2 targetPos, Vector2 cubeSize)
-    {
-      return targetPos.y - cubeSize.y / 2f <= TopLimitY();
-    }
+    private bool IsWithinTopLimit(Vector2 targetPos, Vector2 cubeSize) => targetPos.y - cubeSize.y / 2f <= TopLimitY();
   }
 }

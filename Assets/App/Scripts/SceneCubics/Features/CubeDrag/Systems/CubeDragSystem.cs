@@ -18,7 +18,7 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Systems
 
     private CompositeDisposable _disposable;
 
-    public CubeDragSystem(LevelModel levelModel, IGameFactory gameFactory, DragParent dragParent, 
+    public CubeDragSystem(LevelModel levelModel, IGameFactory gameFactory, DragParent dragParent,
       ICubeDragService cubeDragService)
     {
       _levelModel = levelModel;
@@ -42,27 +42,27 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Systems
 
     private void OnDrag((CubeUnit cube, DragEvent dragEvent) data)
     {
-      if(data.dragEvent.Type == DragEventType.Begin) OnDragBegin(data);
-      if(data.dragEvent.Type == DragEventType.Drag) OnDragging(data);
-      if(data.dragEvent.Type == DragEventType.End) OnDragEnd(data);
+      if (data.dragEvent.Type == DragEventType.Begin) OnDragBegin(data);
+      if (data.dragEvent.Type == DragEventType.Drag) OnDragging(data);
+      if (data.dragEvent.Type == DragEventType.End) OnDragEnd(data);
     }
-    
+
     private void OnDragBegin((CubeUnit cube, DragEvent dragEvent) data)
     {
       _levelModel.SetDragCube(data.cube);
       _cubeDragService.MoveCubeToPosition(_levelModel.DragCube.CurrentValue, data.dragEvent.Position);
     }
-    
+
     private void OnDragging((CubeUnit cube, DragEvent dragEvent) data)
     {
       _cubeDragService.MoveCubeToPosition(_levelModel.DragCube.CurrentValue, data.dragEvent.Position);
     }
-    
+
     private void OnDragEnd((CubeUnit cube, DragEvent dragEvent) data)
     {
-      _levelModel.SetDragCube(null); 
+      _levelModel.SetDragCube(null);
     }
-    
+
     private void SpawnDragCube(CubeUnit cube)
     {
       var cubeModel = new CubeModel(cube.Model.Color);

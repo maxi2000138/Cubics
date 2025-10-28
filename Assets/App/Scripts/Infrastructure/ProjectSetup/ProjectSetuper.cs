@@ -19,7 +19,7 @@ namespace App.Scripts.Infrastructure.ProjectSetup
       _staticDataService = staticDataService;
       _progressService = progressService;
     }
-    
+
     public void Initialize()
     {
       SetupFrameRate();
@@ -27,7 +27,7 @@ namespace App.Scripts.Infrastructure.ProjectSetup
       LoadStaticData();
       LoadProgress();
     }
-    
+
     private void SetupFrameRate() => Application.targetFrameRate = _configProjectSettings.TargetFps;
     private void LoadStaticData() => _staticDataService.LoadAll();
     private void LoadProgress() => _progressService.Load();

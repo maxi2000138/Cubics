@@ -1,25 +1,27 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+
 namespace App.Scripts.Libs.BaseView
 {
   [RequireComponent(typeof(Image))]
   public class AlphaRaycastView : MonoView, ICanvasRaycastFilter
   {
-    [SerializeField, Range(0, 1)] private float _alphaThreshold = 0.1f;
+    [SerializeField] [Range(0, 1)] private float _alphaThreshold = 0.1f;
     [SerializeField] private Image _image;
 
     private RectTransform _rectTransform;
 
     private void Awake()
-    { 
+    {
       _rectTransform = (RectTransform)transform;
     }
 
     public bool IsRaycastLocationValid(Vector2 screenPoint, Camera eventCamera)
     {
       if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
-            _rectTransform, screenPoint, eventCamera, out var localPoint) == false)
+            _rectTransform, screenPoint, eventCamera, out var localPoint) ==
+          false)
         return false;
 
       var uv = GetNormalizedUV(localPoint);
@@ -49,10 +51,9 @@ namespace App.Scripts.Libs.BaseView
       return new Vector2Int(x, y);
     }
 
-    private bool IsInsideTexture(Vector2Int texCoord)
-    {
-      return texCoord.x >= 0 && texCoord.x < _image.sprite.texture.width &&
-             texCoord.y >= 0 && texCoord.y < _image.sprite.texture.height;
-    }
+    private bool IsInsideTexture(Vector2Int texCoord) => texCoord.x >= 0 &&
+                                                         texCoord.x < _image.sprite.texture.width &&
+                                                         texCoord.y >= 0 &&
+                                                         texCoord.y < _image.sprite.texture.height;
   }
 }

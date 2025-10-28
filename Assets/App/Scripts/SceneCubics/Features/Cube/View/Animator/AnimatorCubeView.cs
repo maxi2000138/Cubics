@@ -10,7 +10,7 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
     [SerializeField] private AnimatorHoleJump _animatorHoleJump;
     [SerializeField] private AnimatorCubeDissapear _animatorCubeDissapear;
     [SerializeField] private AnimatorCubeFallDown _animatorCubeFallDown;
-    
+
     public UniTask AnimateClimbOnTower(Vector2 to) =>
       _animatorCubeJumpOnTower != null ? _animatorCubeJumpOnTower.AnimateClimbAsync(to) : UniTask.CompletedTask;
 

@@ -4,6 +4,6 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Hole
 {
   public class HoleArea : AlphaRaycastView
   {
-    
+
   }
 }

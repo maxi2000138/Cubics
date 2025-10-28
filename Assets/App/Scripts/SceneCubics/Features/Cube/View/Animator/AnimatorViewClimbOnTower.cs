@@ -1,4 +1,4 @@
-﻿  using System;
+﻿using System;
 using Cysharp.Threading.Tasks;
 using App.Scripts.Infrastructure.Animator;
 using DG.Tweening;
@@ -10,7 +10,7 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
   {
     [SerializeField] private Transform _container;
     [SerializeField] private AnimatorConfig _animatorConfig;
-    
+
     public UniTask AnimateClimbAsync(Vector2 to)
     {
       CancelAnimation();
@@ -36,22 +36,22 @@ namespace App.Scripts.SceneCubics.Features.Cube.View.Animator
 
       return PlaySequenceAsync(seq);
     }
-    
+
     [Serializable]
     public class AnimatorConfig
     {
       [Header("Anticipation (multipliers)")] public Vector2 AnticipationScale = new Vector2(0.95f, 1.05f);
       public float AnticipationTime = 0.08f;
-      
+
       [Header("Jump")] public float JumpDuration = 0.45f;
       public float JumpPower = 0.12f;
-      
+
       [Header("Landing (amplitude as fraction or factor)")]
       public Vector2 LandPunch = new Vector2(0.06f, -0.04f);
       public float LandPunchTime = 0.12f;
       public int LandPunchVibrato = 6;
       public float LandPunchElasticity = 0.5f;
-      
+
       [Header("Settle")]
       public float SettleTime = 0.06f;
     }

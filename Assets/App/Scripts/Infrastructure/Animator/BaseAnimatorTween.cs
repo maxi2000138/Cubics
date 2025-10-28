@@ -4,33 +4,39 @@ using UnityEngine;
 
 namespace App.Scripts.Infrastructure.Animator
 {
-    public class BaseAnimatorTween : MonoBehaviour
+  public class BaseAnimatorTween : MonoBehaviour
+  {
+    protected Sequence _animation;
+    public bool IsAnimating => _animation != null;
+
+    protected UniTask PlaySequenceAsync(Sequence seq)
     {
-        protected Sequence _animation;
-        public bool IsAnimating => _animation != null;
+      _animation = seq;
 
-        protected UniTask PlaySequenceAsync(Sequence seq)
-        {
-            _animation = seq;
+      var tcs = new UniTaskCompletionSource();
 
-            var tcs = new UniTaskCompletionSource();
+      void Clear() { _animation = null; }
 
-            void Clear() { _animation = null; }
+      seq.OnComplete(() => {
+        Clear();
+        tcs.TrySetResult();
+      });
+      seq.OnKill(() => {
+        Clear();
+        tcs.TrySetResult();
+      });
 
-            seq.OnComplete(() => { Clear(); tcs.TrySetResult(); });
-            seq.OnKill(() => { Clear(); tcs.TrySetResult(); });
+      seq.Play();
 
-            seq.Play();
-
-            return tcs.Task;
-        }
-
-        public void CancelAnimation()
-        {
-            if (_animation is null) return;
-
-            _animation.Kill(true);
-            _animation = null;
-        }
+      return tcs.Task;
     }
+
+    public void CancelAnimation()
+    {
+      if (_animation is null) return;
+
+      _animation.Kill(true);
+      _animation = null;
+    }
+  }
 }

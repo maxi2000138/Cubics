@@ -6,6 +6,6 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower
 {
   public class CubeTowerArea : MonoView
   {
-    
+
   }
 }

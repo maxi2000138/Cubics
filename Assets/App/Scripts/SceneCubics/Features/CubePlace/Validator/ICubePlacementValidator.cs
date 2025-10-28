@@ -2,7 +2,7 @@
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
 using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.CubePlace.Validation
+namespace App.Scripts.SceneCubics.Features.CubePlace.Validator
 {
   public interface ICubePlacementValidator
   {

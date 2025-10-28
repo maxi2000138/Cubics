@@ -8,8 +8,8 @@ namespace App.Scripts.Infrastructure.StaticData
   public class StaticDataService : IStaticDataService
   {
     private readonly IConfigsLoader _configsLoader;
-    
-    public CubesInfoConfig CubesInfo {get; private set;}
+
+    public CubesInfoConfig CubesInfo { get; private set; }
     public LevelInfoConfig LevelInfo { get; private set; }
     public LocalizationConfig LocalizationConfig { get; private set; }
 

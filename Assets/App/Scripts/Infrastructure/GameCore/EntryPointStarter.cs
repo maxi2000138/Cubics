@@ -16,7 +16,7 @@ namespace App.Scripts.Infrastructure.GameCore
     {
       _gameStateMachine.ChangeState<T>();
     }
-  
+
     public void Tick()
     {
       _gameStateMachine.Tick();

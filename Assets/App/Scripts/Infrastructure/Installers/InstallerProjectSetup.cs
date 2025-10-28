@@ -8,10 +8,10 @@ namespace App.Scripts.Infrastructure.Installers
   public class InstallerProjectSetup : MonoInstaller
   {
     [SerializeField] private ConfigProjectSettings _configProjectSettings;
-    
-    override public void InstallBindings()
-    { 
+
+    public override void InstallBindings()
+    {
       Container.BindInterfacesAndSelfTo<ProjectSetuper>().AsSingle().WithArguments(_configProjectSettings);
-    } 
+    }
   }
 }

@@ -1,15 +1,14 @@
 ﻿using System.Collections.Generic;
 using App.Scripts.SceneCubics.Features.Cube.Data;
 using Newtonsoft.Json;
-using UnityEngine;
 
-namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data
+namespace App.Scripts.Infrastructure.Progress.Data
 {
   [JsonObject]
   public class TowerSaveData
   {
     [JsonProperty] public List<TowerSaveEntry> Entries;
-    
+
     public TowerSaveData()
     {
       Entries = new List<TowerSaveEntry>();
@@ -22,7 +21,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data
     [JsonProperty] public CubeColor Color;
     [JsonProperty] public float x;
     [JsonProperty] public float y;
-    
+
     public TowerSaveEntry(CubeColor color, float x, float y)
     {
       Color = color;

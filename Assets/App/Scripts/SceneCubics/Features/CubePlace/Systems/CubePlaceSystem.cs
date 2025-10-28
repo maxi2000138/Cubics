@@ -9,9 +9,9 @@ using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service;
 using App.Scripts.SceneCubics.Features.CubePlace.Logger;
+using App.Scripts.SceneCubics.Features.CubePlace.Validator;
 using App.Scripts.SceneCubics.Features.Factory;
 using App.Scripts.SceneCubics.Features.Level;
-using App.Scripts.SceneCubics.Features.CubePlace.Validation;
 using Cysharp.Threading.Tasks;
 using R3;
 using UnityEngine;
@@ -77,7 +77,6 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
       await HandleUnplacedCubeRemoval(cube);
     }
 
-    // ----------------------------------------------------------
 
     private async UniTask<bool> TryHandleTowerPlacement(CubeUnit cube, Vector2 position)
     {

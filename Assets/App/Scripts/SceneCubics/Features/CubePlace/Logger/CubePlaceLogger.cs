@@ -5,12 +5,12 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Logger
   public class CubePlaceLogger : ICubePlaceLogger
   {
     private readonly CubePlaceLogView _logView;
-    
+
     public CubePlaceLogger(CubePlaceLogView logView)
     {
       _logView = logView;
     }
-    
+
     public void LogCubePlaced() => LogText("#cube_placed");
     public void LogCubeRemovedInHole() => LogText("#cube_removed_in_hole");
     public void LogCubeReturnedToTower() => LogText("#cube_returned_to_tower");

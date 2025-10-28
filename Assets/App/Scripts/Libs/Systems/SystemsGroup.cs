@@ -2,41 +2,41 @@ using System.Collections.Generic;
 
 namespace App.Scripts.Libs.Systems
 {
-    public class SystemsGroup
+  public class SystemsGroup
+  {
+    private readonly List<ISystem> _systems = new List<ISystem>();
+
+    public SystemsGroup(IEnumerable<ISystem> systems)
     {
-        private readonly List<ISystem> _systems = new();
-
-        public SystemsGroup(IEnumerable<ISystem> systems)
-        {
-            AddSystems(systems);
-        }
-
-        public SystemsGroup AddSystem(ISystem system)
-        {
-            _systems.Add(system);
-            return this;
-        }
-
-        public SystemsGroup AddSystems(IEnumerable<ISystem> systems)
-        {
-            foreach (var system in systems) AddSystem(system);
-
-            return this;
-        }
-
-        public void Init()
-        {
-            foreach (var system in _systems) system.Init();
-        }
-
-        public void Tick(float deltaTime)
-        {
-            foreach (var system in _systems) system.Tick(deltaTime);
-        }
-
-        public void Cleanup()
-        {
-            foreach (var system in _systems) system.Cleanup();
-        }
+      AddSystems(systems);
     }
+
+    public SystemsGroup AddSystem(ISystem system)
+    {
+      _systems.Add(system);
+      return this;
+    }
+
+    public SystemsGroup AddSystems(IEnumerable<ISystem> systems)
+    {
+      foreach (var system in systems) AddSystem(system);
+
+      return this;
+    }
+
+    public void Init()
+    {
+      foreach (var system in _systems) system.Init();
+    }
+
+    public void Tick(float deltaTime)
+    {
+      foreach (var system in _systems) system.Tick(deltaTime);
+    }
+
+    public void Cleanup()
+    {
+      foreach (var system in _systems) system.Cleanup();
+    }
+  }
 }

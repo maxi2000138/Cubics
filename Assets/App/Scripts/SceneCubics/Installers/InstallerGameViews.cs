@@ -16,11 +16,11 @@ namespace App.Scripts.SceneCubics.Installers
     [SerializeField] private DragParent _dragParent;
     [SerializeField] private ViewCamera _viewCamera;
     [SerializeField] private CubePlaceLogView _cubePlaceLogView;
-    
+
     public override void InstallBindings()
     {
       Container.Bind<ICubeViewFactory>().To<CubeViewFactory>().AsSingle().WithArguments(_cubeViewPrefab);
-      
+
       Container.Bind<CubeScrollView>().FromInstance(_cubeScrollView).AsSingle();
       Container.Bind<DragParent>().FromInstance(_dragParent).AsSingle();
       Container.Bind<ViewCamera>().FromInstance(_viewCamera).AsSingle();

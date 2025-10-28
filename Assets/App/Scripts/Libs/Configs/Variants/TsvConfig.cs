@@ -13,7 +13,7 @@ namespace App.Scripts.Libs.Configs.Variants
     {
       var dictionary = new Dictionary<TKey, TData>();
 
-      foreach (var row in textData)
+      foreach (List<string> row in textData)
       {
         var data = Parse(row);
         var key = GetKey(data);
@@ -23,7 +23,7 @@ namespace App.Scripts.Libs.Configs.Variants
       Data = dictionary;
     }
   }
-  
+
   public abstract class TsvConfigBase : IConfig
   {
     public abstract void Load(List<List<string>> textData);

@@ -6,13 +6,10 @@ namespace App.Scripts.Infrastructure.Localization.Config
   public class LocalizationConfig : TsvConfig<string, LocalizationData>
   {
     public override string GetKey(LocalizationData data) => data.Key;
-    public override LocalizationData Parse(List<string> row)
+    public override LocalizationData Parse(List<string> row) => new LocalizationData
     {
-      return new LocalizationData
-      {
-        Key = row[0],
-        English = row[1],
-      };
-    }
+      Key = row[0],
+      English = row[1],
+    };
   }
 }

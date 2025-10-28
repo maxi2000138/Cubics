@@ -26,5 +26,6 @@ namespace App.Scripts.SceneCubics.States
     public override void OnExitState()
     {
       _gameSystems.Cleanup();
-    } }
+    }
+  }
 }

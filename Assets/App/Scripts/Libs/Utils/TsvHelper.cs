@@ -1,18 +1,18 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace App.Scripts.Utils
+namespace App.Scripts.Libs.Utils
 {
   public static class TsvHelper
   {
-    public static List<List<string>> ParseTsv(string text) => 
+    public static List<List<string>> ParseTsv(string text) =>
       Parse(text, '\t');
 
     private static List<List<string>> Parse(string csvText, char separator)
     {
       var result = new List<List<string>>();
       var lines = csvText.Split('\n');
-            
+
       foreach (var line in lines)
       {
         var values = line.Split(separator);
@@ -20,7 +20,7 @@ namespace App.Scripts.Utils
 
         result.Add(lineResult);
       }
-            
+
       return result;
     }
 
@@ -32,27 +32,27 @@ namespace App.Scripts.Utils
       var result = new Dictionary<string, List<string>>();
       var lines = text.Split('\n');
       var headers = lines[0].Split(c);
-            
+
       for (var i = 0; i < headers.Length; i++)
       {
         var header = headers[i];
         result.Add(header, new List<string>());
       }
-            
+
       for (var i = 1; i < lines.Length; i++)
       {
         var line = lines[i];
         var values = line.Split(c);
-                
+
         for (var j = 0; j < values.Length; j++)
         {
           var value = values[j];
           var header = headers[j];
-                    
+
           result[header].Add(value.Replace("\r", ""));
         }
       }
-            
+
       return result;
     }
   }

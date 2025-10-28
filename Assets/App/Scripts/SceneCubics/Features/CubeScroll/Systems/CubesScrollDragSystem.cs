@@ -26,8 +26,8 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
     private CompositeDisposable _disposable;
     private ScrollDragData ScrollData => _cubeScrollView.ScrollRect.ScrollData;
     private CubeUnit DragCube => _levelModel.DragCube.CurrentValue;
-    
-    public CubesScrollDragSystem(LevelModel levelModel, ICubeDragService cubeDragService, 
+
+    public CubesScrollDragSystem(LevelModel levelModel, ICubeDragService cubeDragService,
       CubeScrollView cubeScrollView, IGameFactory gameFactory, DragParent dragParent,
       IGraphicRaycaster graphicRaycaster)
     {
@@ -38,17 +38,17 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
       _dragParent = dragParent;
       _graphicRaycaster = graphicRaycaster;
     }
-    
+
     public void Init()
     {
       _disposable = new CompositeDisposable();
       _levelModel.OnCubeScrollViewDrag.Subscribe(OnDrag).AddTo(_disposable);
-      
+
       _cubeScrollView.ScrollRect.SetScrollDragActive(false);
     }
-    
+
     public void Tick(float deltaTime) { }
-    
+
     public void Cleanup()
     {
       _disposable.Dispose();
@@ -60,7 +60,7 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
       if (data.dragEvent.Type == DragEventType.Drag) OnDragging(data);
       if (data.dragEvent.Type == DragEventType.End) OnDragEnd(data);
     }
-    
+
     private void OnDragBegin((CubeScrollView scrollView, DragEvent dragEvent) data)
     {
       _cubeScrollView.ClearScrollData();
@@ -69,15 +69,15 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
 
     private void OnDragging((CubeScrollView scrollView, DragEvent dragEvent) data)
     {
-      if(ScrollData.IsDragging == false && _cubeDragService.CanStartDrag(ScrollData, data.dragEvent.Position))
+      if (ScrollData.IsDragging == false && _cubeDragService.CanStartDrag(ScrollData, data.dragEvent.Position))
       {
         ScrollData.IsDragging = true;
-        
+
         var dragAngle = _cubeDragService.DragAngle(ScrollData, data.dragEvent.Position);
-        if (_cubeDragService.IsHorizontalDrag(dragAngle) == false && TryGetCubeAtPosition(ScrollData.StartDragPosition, out CubeView cubeView))
+        if (_cubeDragService.IsHorizontalDrag(dragAngle) == false && TryGetCubeAtPosition(ScrollData.StartDragPosition, out var cubeView))
         {
           var cube = SpawnCubeByView(cubeView);
-          _levelModel.SetDragCube(cube); 
+          _levelModel.SetDragCube(cube);
           _cubeScrollView.ScrollRect.SetScrollDragActive(false);
         }
         else
@@ -85,7 +85,7 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
           _cubeScrollView.ScrollRect.SetScrollDragActive(true);
         }
       }
-      
+
       if (ScrollData.IsDragging)
       {
         DragCube?.View.OnDrag(PointerData(data.dragEvent.Position));
@@ -95,7 +95,7 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
     private void OnDragEnd((CubeScrollView scrollView, DragEvent dragEvent) data)
     {
       DragCube?.View.OnEndDrag(PointerData(data.dragEvent.Position));
-      
+
       _cubeDragService.DisableCubesRaycasts();
       _cubeScrollView.ScrollRect.SetScrollDragActive(false);
     }
@@ -104,19 +104,22 @@ namespace App.Scripts.SceneCubics.Features.CubeScroll.Systems
     {
       _cubeDragService.EnableCubesRaycasts();
       targetCubeView = _graphicRaycaster.RaycastParent<CubeView>(position);
-      
+
       return targetCubeView != null;
     }
 
-    
+
     private CubeUnit SpawnCubeByView(CubeView cube)
     {
-      Rect rect = new Rect(cube.Rect);
+      var rect = new Rect(cube.Rect);
       var newCubeModel = new CubeModel(cube.Model.Color);
       var newCube = _gameFactory.CreateCube(newCubeModel, rect, _dragParent.transform);
       return newCube;
     }
-    
-    private PointerEventData PointerData(Vector2 position) => new PointerEventData(EventSystem.current) { position = position, };
+
+    private PointerEventData PointerData(Vector2 position) => new PointerEventData(EventSystem.current)
+    {
+      position = position,
+    };
   }
 }

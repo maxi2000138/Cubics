@@ -14,7 +14,7 @@ namespace App.Scripts.Libs.BaseView
         return _rectTransform;
       }
     }
-    
+
     public Vector3 localPosition
     {
       get => transform.localPosition;

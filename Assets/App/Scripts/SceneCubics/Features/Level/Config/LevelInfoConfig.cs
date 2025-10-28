@@ -7,7 +7,7 @@ namespace App.Scripts.SceneCubics.Features.Level.Config
   public class LevelInfoConfig : SoConfig<LevelInfo>
   {
     [SerializeField] private LevelInfo _levelInfo;
-    
+
     public override LevelInfo Data => _levelInfo;
   }
 }

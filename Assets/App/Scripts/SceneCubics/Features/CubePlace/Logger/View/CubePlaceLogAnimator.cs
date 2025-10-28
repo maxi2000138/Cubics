@@ -19,10 +19,10 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Logger.View
         .AppendInterval(_animatorConfig.ShowTime)
         .Append(_fadeCanvas.DOFade(0, _animatorConfig.FadeTime))
         .Play();
-      
+
       PlaySequenceAsync(animationAppear);
     }
-    
+
     [Serializable]
     public class AnimatorConfig
     {

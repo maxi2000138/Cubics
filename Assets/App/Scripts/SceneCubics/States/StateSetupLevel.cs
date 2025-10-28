@@ -25,7 +25,7 @@ namespace App.Scripts.SceneCubics.States
 
     private LevelInfo LevelInfo => _staticData.LevelInfo.Data;
 
-    public StateSetupLevel(IStaticDataService staticData, CubeScrollView cubeScrollView, 
+    public StateSetupLevel(IStaticDataService staticData, CubeScrollView cubeScrollView,
       IGameFactory gameFactory, LevelModel levelModel, DragParent dragParent, IProgressService progress)
     {
       _staticData = staticData;
@@ -35,12 +35,12 @@ namespace App.Scripts.SceneCubics.States
       _dragParent = dragParent;
       _progress = progress;
     }
-    
+
     public override void OnEnterState()
     {
       SpawnPaletteCubes();
       SpawnTowerCubes();
-      
+
       StateMachine.ChangeState<StateProcessGame>();
     }
     private void SpawnPaletteCubes()
