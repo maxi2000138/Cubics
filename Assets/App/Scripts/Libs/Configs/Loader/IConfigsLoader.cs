@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using App.Scripts.Libs.Configs.Variants;
 using UnityEngine;
 
 namespace App.Scripts.Libs.Configs.Loader
@@ -6,6 +7,6 @@ namespace App.Scripts.Libs.Configs.Loader
   public interface IConfigsLoader
   {
     T LoadSoConfig<T>() where T : Object, IConfig;
-    List<List<string>> LoadTsvConfig<T>() where T : IConfig;
+    TConfig LoadTsvConfig<TConfig>() where TConfig : TsvConfigBase, new();
   }
 }

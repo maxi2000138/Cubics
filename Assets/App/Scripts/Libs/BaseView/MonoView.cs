@@ -9,8 +9,8 @@ namespace App.Scripts.Libs.BaseView
     {
       get
       {
-        if (_rectTransform == null)
-          _rectTransform = GetComponent<RectTransform>();
+        if (!_rectTransform)
+          _rectTransform = (RectTransform)transform;
         return _rectTransform;
       }
     }

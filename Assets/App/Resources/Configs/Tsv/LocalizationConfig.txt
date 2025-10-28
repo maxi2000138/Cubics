@@ -1,0 +1,6 @@
+key	English
+#cube_placed	Cube placed !
+#cube_removed_in_hole	Cube removed in hole !
+#cube_returned_to_tower	Cube returned to tower !
+#remove_unplaced_cube	Remove unplaced Cube !
+#build_height_limit	Build height limit !

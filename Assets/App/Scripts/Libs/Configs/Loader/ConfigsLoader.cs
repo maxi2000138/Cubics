@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using App.Scripts.Libs.Configs.Variants;
 using App.Scripts.Utils;
 using UnityEngine;
 using Object = UnityEngine.Object;
@@ -21,17 +22,21 @@ namespace App.Scripts.Libs.Configs.Loader
       return config;
     }
     
-    public List<List<string>> LoadTsvConfig<T>() where T : IConfig
+    public TConfig LoadTsvConfig<TConfig>() where TConfig : TsvConfigBase, new()
     {
-      var textAsset = Resources.Load<TextAsset>(TsvFolder + ConfigName<T>());
+      var instance = new TConfig();
+      
+      var textAsset = Resources.Load<TextAsset>(TsvFolder + ConfigName<TConfig>());
       if (textAsset == null)
-        throw new Exception($"Can't load config at '{TsvFolder}{ConfigName<T>()}'");
+        throw new Exception($"Can't load config at '{TsvFolder}{ConfigName<TConfig>()}'");
             
       var data = TsvHelper.ParseTsv(textAsset.text);
       Resources.UnloadAsset(textAsset);
             
       data.RemoveAt(0);
-      return data;
+      instance.Load(data);
+      
+      return instance;
     }
     
     private string ConfigName<T>() where T : IConfig => typeof(T).Name;

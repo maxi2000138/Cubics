@@ -4,11 +4,8 @@ using UnityEngine.EventSystems;
 
 namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower
 {
-  public class CubeTowerArea : MonoView, IDropHandler
+  public class CubeTowerArea : MonoView
   {
-    public void OnDrop(PointerEventData eventData)
-    {
-      Debug.Log("Dropped to cube tower area");
-    }
+    
   }
 }

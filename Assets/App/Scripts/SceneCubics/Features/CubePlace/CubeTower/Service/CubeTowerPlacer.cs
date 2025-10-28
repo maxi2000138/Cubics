@@ -2,7 +2,9 @@
 using App.Scripts.SceneCubics.Features.Cube;
 using App.Scripts.SceneCubics.Features.CubeDrag.View;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
+using App.Scripts.SceneCubics.Features.CubePlace.Logger;
 using App.Scripts.SceneCubics.Features.Level;
+using App.Scripts.Utils;
 using UnityEngine;
 
 namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
@@ -15,6 +17,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
     private readonly DragParent _dragParent;
     private readonly IGraphicRaycaster _raycaster;
 
+    
     public CubeTowerPlacer(LevelModel levelModel, DragParent dragParent, IGraphicRaycaster raycaster)
     {
       _levelModel = levelModel;
@@ -38,30 +41,42 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
       if (ContainsInTower(cube, out _))
         return false;
 
-      return TrySetFirstTowerCube(cube, screenPoint, cube.Rect.size, TopLimitY())
-             || TrySetCubeOnTop(cube, cube.Rect.size, TopLimitY());
+      return TrySetFirstTowerCube(cube, screenPoint, cube.Rect.size)
+             || TrySetCubeOnTop(cube, cube.Rect.size);
     }
 
-    private bool TrySetCubeOnTop(CubeUnit cube, Vector2 size, float topLimitY)
+    public bool IsMaxHeightReached()
     {
       if (_levelModel.TowerCubes.Count == 0)
         return false;
 
-      var topCube = _levelModel.TowerCubes[^1];
+      var topCube = TopCube();
+      var cubeHeight = topCube.Cube.Rect.size.y;
+
+      var nextTopPosition = topCube.Position.AddY(cubeHeight);
+      return IsWithinTopLimit(nextTopPosition, topCube.Cube.Rect.size) == false;
+    }
+
+    private bool TrySetCubeOnTop(CubeUnit cube, Vector2 size)
+    {
+      if (_levelModel.TowerCubes.Count == 0)
+        return false;
+
+      var topCube = TopCube();
 
       if (IsCubeAbove(cube, topCube) == false)
         return false;
 
       var targetPos = CalculateTargetPosition(topCube, size);
 
-      if (IsWithinTopLimit(targetPos, size, topLimitY) == false)
+      if (IsWithinTopLimit(targetPos, size) == false)
         return false;
 
       PlaceCube(cube, targetPos);
       return true;
     }
 
-    private bool TrySetFirstTowerCube(CubeUnit cube, Vector2 screenPoint, Vector2 size, float topLimitY)
+    private bool TrySetFirstTowerCube(CubeUnit cube, Vector2 screenPoint, Vector2 size)
     {
       if (_levelModel.TowerCubes.Count > 0)
         return false;
@@ -69,7 +84,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
       if (_raycaster.RaycastParent<CubeTowerArea>(screenPoint) == null)
         return false;
 
-      if (cube.Rect.position.y + size.y > topLimitY)
+      if (cube.Rect.position.y + size.y > TopLimitY())
         return false;
 
       PlaceCube(cube, cube.Rect.position);
@@ -128,7 +143,8 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
       return false;
     }
 
+    private CubeTowerData TopCube() => _levelModel.TowerCubes[^1];
     private float TopLimitY() => _dragParent.rectTransform.rect.yMax;
-    private bool IsWithinTopLimit(Vector2 targetPos, Vector2 cubeSize, float topLimitY) => targetPos.y + cubeSize.y / 2f <= topLimitY;
+    private bool IsWithinTopLimit(Vector2 targetPos, Vector2 cubeSize) => targetPos.y - cubeSize.y / 2f <= TopLimitY();
   }
 }

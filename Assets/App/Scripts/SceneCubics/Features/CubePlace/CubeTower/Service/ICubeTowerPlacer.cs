@@ -7,5 +7,6 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service
   {
     public bool TryPlaceCube(CubeUnit cube, Vector2 screenPoint);
     public void RemoveFromTowerAndCollapse(CubeUnit cube);
+    public bool IsMaxHeightReached();
   }
 }

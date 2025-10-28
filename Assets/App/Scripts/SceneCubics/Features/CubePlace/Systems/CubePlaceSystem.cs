@@ -6,6 +6,7 @@ using App.Scripts.SceneCubics.Features.CubeDrag.Data;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Data;
 using App.Scripts.SceneCubics.Features.CubePlace.CubeTower.Service;
 using App.Scripts.SceneCubics.Features.CubePlace.Hole;
+using App.Scripts.SceneCubics.Features.CubePlace.Logger;
 using App.Scripts.SceneCubics.Features.Factory;
 using App.Scripts.SceneCubics.Features.Level;
 using R3;
@@ -19,18 +20,21 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
     private readonly ICubeTowerPlacer _cubeTowerPlacer;
     private readonly IGameFactory _gameFactory;
     private readonly IGraphicRaycaster _raycaster;
+    private readonly ICubePlaceLogger _cubePlaceLogger;
     private CompositeDisposable _disposable;
 
     public CubePlaceSystem(
       LevelModel levelModel,
       ICubeTowerPlacer cubeTowerPlacer,
       IGameFactory gameFactory,
-      IGraphicRaycaster raycaster)
+      IGraphicRaycaster raycaster,
+      ICubePlaceLogger cubePlaceLogger)
     {
       _levelModel = levelModel;
       _cubeTowerPlacer = cubeTowerPlacer;
       _gameFactory = gameFactory;
       _raycaster = raycaster;
+      _cubePlaceLogger = cubePlaceLogger;
     }
 
     public void Init()
@@ -54,23 +58,37 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Systems
       var cube = data.cube;
       var position = data.dragEvent.Position;
       var inTower = TryGetTowerData(cube, out var towerData);
-      
+
       if (TryPlaceOnTower(cube, position))
+      {
+        _cubePlaceLogger.LogCubePlaced();
+        
+        if (MaxHeightLimitReached())
+          _cubePlaceLogger.LogHeightLimit();
+        
         return;
+      }
 
       if (TryRemoveInHole(cube, position, inTower))
+      {
+        _cubePlaceLogger.LogCubeRemovedInHole();
         return;
+      }
 
       if (inTower)
       {
         ReturnCubeToTower(cube, towerData);
+        _cubePlaceLogger.LogCubeReturnedToTower();
         return;
       }
 
+      _cubePlaceLogger.LogRemoveUnplacedCube();
       RemoveUnplacedCube(cube);
     }
-    
+
     private bool TryPlaceOnTower(CubeUnit cube, Vector2 position) => _cubeTowerPlacer.TryPlaceCube(cube, position);
+    private bool MaxHeightLimitReached() => _cubeTowerPlacer.IsMaxHeightReached();
+
     private bool TryRemoveInHole(CubeUnit cube, Vector2 position, bool inTower)
     {
       if (IsOnHole(position) == false)
