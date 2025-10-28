@@ -34,12 +34,12 @@ namespace App.Scripts.SceneCubics.Features.Cube
       _onDrag.Dispose(); 
     }
     
-    public void MoveTo(Vector2 position)
+    public void UpdatePosition(Vector2 position) 
     {
       Rect = new Rect(position, Rect.size);
       View.Apply(Rect);
     }
-
+    
     public void UpdateView(CubeView cubeView)
     {
       UnbindView();
@@ -48,6 +48,7 @@ namespace App.Scripts.SceneCubics.Features.Cube
       
       View.SetModel(Model);
       View.Apply(Rect);
+      View.MoveTo(Rect.position);
     }
     
     private void BindView(CubeView view) 

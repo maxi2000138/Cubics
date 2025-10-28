@@ -20,7 +20,7 @@ namespace App.Scripts.SceneCubics.Features.CubePlace.Logger.View
         .Append(_fadeCanvas.DOFade(0, _animatorConfig.FadeTime))
         .Play();
       
-      StartAnimation(animationAppear);
+      PlaySequenceAsync(animationAppear);
     }
     
     [Serializable]

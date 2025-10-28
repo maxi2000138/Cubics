@@ -1,7 +1,9 @@
 ﻿using System;
 using App.Scripts.Libs.BaseView;
+using App.Scripts.SceneCubics.Features.Cube.View.Animator;
 using App.Scripts.SceneCubics.Features.CubeDrag;
 using App.Scripts.SceneCubics.Features.CubeDrag.Data;
+using Cysharp.Threading.Tasks;
 using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -12,6 +14,7 @@ namespace App.Scripts.SceneCubics.Features.Cube.View
   public class CubeView : MonoView, IBeginDragHandler, IDragHandler, IEndDragHandler
   {
     [SerializeField] private Image _viewCube;
+    [SerializeField] private AnimatorCubeView _animator;
     
     private readonly Subject<DragEvent> _onDrag = new();
 
@@ -34,8 +37,13 @@ namespace App.Scripts.SceneCubics.Features.Cube.View
     public void Apply(Rect rect) 
     {
       Rect = rect;
-      rectTransform.localPosition = rect.position;; 
     }
+    
+    public void MoveTo(Vector2 to) => rectTransform.localPosition = to;
+    public UniTask ClimbOnTower(Vector2 to) => _animator.AnimateClimbOnTower(to);
+    public UniTask JumpIntoHole(Vector2 to) => _animator.AnimateHoleJump(to);
+    public UniTask Disappear() => _animator.AnimateDisappear();
+    public UniTask FallDownTo(Vector2 to) => _animator.AnimateFallDown(to);
 
     private void OnDestroy() 
     {

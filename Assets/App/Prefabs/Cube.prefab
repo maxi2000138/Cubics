@@ -11,6 +11,10 @@ GameObject:
   - component: {fileID: 7520268619326341046}
   - component: {fileID: 1018129467950516016}
   - component: {fileID: 4881535958422291083}
+  - component: {fileID: 7870347840664385501}
+  - component: {fileID: 7166142599080539082}
+  - component: {fileID: 2187771399993062095}
+  - component: {fileID: 5878534656627498999}
   m_Layer: 0
   m_Name: Cube
   m_TagString: Untagged
@@ -51,6 +55,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _viewCube: {fileID: 2618869495933272078}
+  _animator: {fileID: 4881535958422291083}
 --- !u!114 &4881535958422291083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -63,6 +68,90 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af006cf47643442299e08560eb40e695, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _animatorCubeJumpOnTower: {fileID: 7870347840664385501}
+  _animatorHoleJump: {fileID: 7166142599080539082}
+  _animatorCubeDissapear: {fileID: 2187771399993062095}
+  _animatorCubeFallDown: {fileID: 5878534656627498999}
+--- !u!114 &7870347840664385501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2c53bbea976844779083f30fed9f8455, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _container: {fileID: 7520268619326341046}
+  _animatorConfig:
+    JumpDuration: 0.4
+    JumpPower: 5
+    TiltOnJumpZ: 12
+    ImpactDip: 6
+    ImpactTime: 0.08
+--- !u!114 &7166142599080539082
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb8e4c390ffa07345b26d79d51b87b1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _container: {fileID: 7520268619326341046}
+  _config:
+    AnticipationScale: {x: 0.9, y: 1.1}
+    AnticipationTime: 0.06
+    JumpDuration: 0.35
+    JumpPower: 0.1
+    RotationOnJumpZ: 15
+    ShrinkTime: 0.15
+--- !u!114 &2187771399993062095
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4a4797a8f858b49879a1224df67bd1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _container: {fileID: 7520268619326341046}
+  _config:
+    Punch: {x: 1.1, y: 0.9}
+    PunchTime: 0.1
+    PunchVibrato: 6
+    PunchElasticity: 0.6
+    ShrinkTime: 0.15
+--- !u!114 &5878534656627498999
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3052606879599978372}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fba48aa2c25fe2f489d6a2b5d03214e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _container: {fileID: 7520268619326341046}
+  _config:
+    DurationPerPixel: 0.0025
+    MinDuration: 0.08
+    MaxDuration: 0.35
+    LandPunch: {x: 1.05, y: 0.94}
+    LandPunchTime: 0.1
+    LandPunchVibrato: 6
+    LandPunchElasticity: 0.5
+    SettleTime: 0.06
 --- !u!1 &6100099279324053166
 GameObject:
   m_ObjectHideFlags: 0

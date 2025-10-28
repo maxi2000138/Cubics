@@ -54,7 +54,8 @@ namespace App.Scripts.SceneCubics.Features.CubeDrag.Service
     {
       if (_viewCamera.ScreenPointToLocalPointInRectangle(_dragParent.rectTransform, screenPos, out var localPosition))
       {
-        cube.MoveTo(localPosition.AddY(CubeOffset(cube)));
+        cube.UpdatePosition(localPosition);
+        cube.View.MoveTo(localPosition.AddY(CubeOffset(cube)));
       }
     }
     
